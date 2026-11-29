@@ -2,6 +2,22 @@
 
 set -euo pipefail
 
+for src in src/cfg/*; do
+
+	if [[ -f "${src}" ]]; then
+
+		printf "Building ${src}\n"
+
+		dst="${src/src/dst}"
+
+		mkdir -p dst/cfg/
+
+		cp "${src}" "${dst}"
+
+	fi
+
+done
+
 for src in src/int/*Interceptor.java; do
 
 	if [[ -f "${src}" ]]; then
