@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-for src in src/cfg/*; do
+for src in src/cfg/*.*; do
 
 	if [[ -f "${src}" ]]; then
 
