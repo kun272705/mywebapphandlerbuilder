@@ -40,7 +40,7 @@ for src in src/int/*Interceptor.java; do
 
 done
 
-for src in src/pub/*; do
+for src in src/pub/*.*; do
 
 	if [[ -f "${src}" ]]; then
 
