@@ -82,12 +82,12 @@ for src in src/pub.*/; do
 
 			else
 
-				cp "${dst}.transpiled.js" "${dst}.js"
+				mv "${dst}.transpiled.js" "${dst}.js"
 
 			fi
 
 			rm "${dst}.combined.js"
-			rm "${dst}.transpiled.js"
+			rm -f "${dst}.transpiled.js"
 
 		fi
 
