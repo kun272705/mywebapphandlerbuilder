@@ -10,15 +10,7 @@ for src in src/int/*Interceptor.java; do
 
 		mkdir -p dst/int/
 
-		if [[ "${MODE:-development}" == production ]]; then
-
-			javac "${src}" -cp "dst/lib/*" -d dst/int/
-
-		else
-
-			javac "${src}" -cp "dst/lib/*" -d dst/int/ -g
-
-		fi
+		javac "${src}" -cp "dst/lib/*" -d dst/int/
 
 	fi
 
@@ -74,15 +66,7 @@ for src in src/pub.*/; do
 
 		if [[ -f "${src%/*}/Handler.java" ]]; then
 
-			if [[ "${MODE:-development}" == production ]]; then
-
-				javac "${src%/*}/Handler.java" -cp "dst/lib/*" -d "${dst%/*}/"
-
-			else
-
-				javac "${src%/*}/Handler.java" -cp "dst/lib/*" -d "${dst%/*}/" -g
-
-			fi
+			javac "${src%/*}/Handler.java" -cp "dst/lib/*" -d "${dst%/*}/"
 
 		fi
 
